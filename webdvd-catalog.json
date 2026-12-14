@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "webdvd.captions",
+      "name": "Live Captions",
+      "author": "WebDVD",
+      "version": "1.0",
+      "type": "builtin",
+      "description": "On-device English captions with adjustable text, color and position.",
+      "source": "live-captions"
+    },
+    {
+      "id": "webdvd.audio",
+      "name": "Audio Player",
+      "author": "WebDVD",
+      "version": "1.0",
+      "type": "builtin",
+      "description": "Play audio files and BIN/CUE albums with track titles and progress.",
+      "source": "audio-player"
+    }
+  ]
+}
