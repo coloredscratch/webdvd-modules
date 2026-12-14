@@ -160,6 +160,14 @@
    })
   }catch(e){if(token===generation)fail(e)}
  }
+ $('#ccEntry').addEventListener('uninstall',()=>{
+  stop()
+  downloaded=false
+  try{localStorage.removeItem('webdvd.speech.en.015');localStorage.removeItem(id)}catch{}
+  for(const [k,v] of Object.entries(choices))preferences[k]=k==='Background'?'Smoke':k==='Size'?'Medium':k==='Position'?'Bottom':v[0]
+  preferences.enabled=false
+  apply(false);modelSize()
+ })
  entry.onclick=()=>{
   preferences.enabled=!preferences.enabled
   if(!preferences.enabled)stop()
