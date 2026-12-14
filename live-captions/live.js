@@ -114,7 +114,7 @@
   errorText.hidden=true;toggle.setAttribute('aria-busy','true')
   try{
    if(!video.captureStream)return stop('This browser cannot capture media audio. Try Chrome.')
-   context=new AudioContext()
+   context=new AudioContext({sampleRate:16000})
    await context.resume()
    if(token!==generation)return
    if(!runtime){
@@ -135,10 +135,13 @@
     if(token!==generation)return
     if(!m.result)return fail('Model unavailable')
     try{
-     reset()
+     if(video.readyState>=1)reset()
      node=new AudioWorkletNode(context,'webdvd-captions',{channelCount:1,channelCountMode:'explicit'})
      node.port.onmessage=e=>{
-      if(token===generation&&recognizer&&!video.paused&&!video.seeking)recognizer.acceptWaveformFloat(e.data,context.sampleRate)
+      if(token!==generation||video.paused||video.seeking||!recognizer)return
+      const samples=e.data
+      for(let i=0;i<samples.length;i++)samples[i]=Math.min(1,Math.max(-1,samples[i]))||0
+      recognizer.acceptWaveformFloat(samples,context.sampleRate)
      }
      node.connect(context.destination)
      focus=context.createBiquadFilter()
